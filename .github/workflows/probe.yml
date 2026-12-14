@@ -1,0 +1,36 @@
+name: Probe OPNsense pkg layout
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe OPNsense repo layout from FreeBSD VM
+        uses: vmactions/freebsd-vm@v1
+        with:
+          release: "14.2"
+          usesh: true
+          run: |
+            env ASSUME_ALWAYS_YES=yes pkg bootstrap >/dev/null 2>&1 || true
+            echo "== builder pkg: $(pkg --version)"
+            for u in \
+              "https://pkg.opnsense.net/FreeBSD:14:amd64/25.7/latest/meta.conf" \
+              "https://pkg.opnsense.net/FreeBSD:14:amd64/25.7/meta.conf" \
+              "https://pkg.opnsense.net/FreeBSD:14:amd64/25.1/latest/meta.conf"; do
+              echo "== $u"
+              fetch -qo - "$u" 2>/dev/null && echo "  ^ FOUND" || echo "  fetch failed"
+            done
+            echo "== OPNsense 25.7 latest/ listing (first 500 bytes):"
+            fetch -qo - "https://pkg.opnsense.net/FreeBSD:14:amd64/25.7/latest/" 2>/dev/null | head -c 500
+            echo
+            echo "== try fetching OPNsense pkg package:"
+            for u in \
+              "https://pkg.opnsense.net/FreeBSD:14:amd64/25.7/latest/pkg.pkg" \
+              "https://pkg.opnsense.net/FreeBSD:14:amd64/25.7/Latest/pkg.pkg"; do
+              fetch -o /tmp/pkg-os.pkg "$u" 2>/dev/null && { echo "  got $u"; break; } || echo "  fail $u"
+            done
+            ls -l /tmp/pkg-os.pkg 2>/dev/null
+            pkg add -f /tmp/pkg-os.pkg 2>&1 | tail -3
+            echo "== OPNsense pkg version: $(pkg --version)"
