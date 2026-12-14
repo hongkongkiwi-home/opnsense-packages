@@ -87,8 +87,7 @@ jobs:
           rm -f signing_key.pem
 
       - name: Stage client bootstrap files
-        run: |
-          cp bootstrap.sh hongkongkiwi.conf hongkongkiwi-fingerprint.txt hongkongkiwi-public.pem dist/
+        run: cp bootstrap.sh hongkongkiwi.conf hongkongkiwi-public.pem dist/
 
       - name: Publish rolling catalog release
         env:
