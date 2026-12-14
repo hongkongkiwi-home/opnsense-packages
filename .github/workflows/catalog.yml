@@ -69,7 +69,7 @@ jobs:
           run: |
             # report each package's ABI; OPNsense 25.x needs FreeBSD:14:amd64
             for p in dist/*.pkg; do
-              abi=$(tar -xOf "$p" +COMPACT_MANIFEST 2>/dev/null | awk '/^abi:/{print $2}')
+              abi=$(tar -xOf "$p" +COMPACT_MANIFEST 2>/dev/null | grep -o '"abi":"[^"]*"' | cut -d'"' -f4)
               echo "$p -> ${abi:-unknown ABI}"
               if [ "$abi" != "FreeBSD:14:amd64" ]; then
                 echo "::warning::$p has ABI ${abi:-unknown}; current OPNsense requires FreeBSD:14:amd64 and will refuse this package"
