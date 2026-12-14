@@ -7,30 +7,32 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Probe OPNsense repo layout from FreeBSD VM
+      - name: Client end-to-end test of the published catalog (FreeBSD VM)
         uses: vmactions/freebsd-vm@v1
         with:
           release: "14.2"
           usesh: true
-          run: |
+          prepare: |
             env ASSUME_ALWAYS_YES=yes pkg bootstrap >/dev/null 2>&1 || true
-            echo "== builder pkg: $(pkg --version)"
-            for u in \
-              "https://pkg.opnsense.net/FreeBSD:14:amd64/25.7/latest/meta.conf" \
-              "https://pkg.opnsense.net/FreeBSD:14:amd64/25.7/meta.conf" \
-              "https://pkg.opnsense.net/FreeBSD:14:amd64/25.1/latest/meta.conf"; do
-              echo "== $u"
-              fetch -qo - "$u" 2>/dev/null && echo "  ^ FOUND" || echo "  fetch failed"
-            done
-            echo "== OPNsense 25.7 latest/ listing (first 500 bytes):"
-            fetch -qo - "https://pkg.opnsense.net/FreeBSD:14:amd64/25.7/latest/" 2>/dev/null | head -c 500
-            echo
-            echo "== try fetching OPNsense pkg package:"
-            for u in \
-              "https://pkg.opnsense.net/FreeBSD:14:amd64/25.7/latest/pkg.pkg" \
-              "https://pkg.opnsense.net/FreeBSD:14:amd64/25.7/Latest/pkg.pkg"; do
-              fetch -o /tmp/pkg-os.pkg "$u" 2>/dev/null && { echo "  got $u"; break; } || echo "  fail $u"
-            done
-            ls -l /tmp/pkg-os.pkg 2>/dev/null
-            pkg add -f /tmp/pkg-os.pkg 2>&1 | tail -3
-            echo "== OPNsense pkg version: $(pkg --version)"
+          run: |
+            echo "== builder/client pkg: $(pkg --version)"
+            mkdir -p /usr/local/etc/pkg/repos /usr/local/etc/pkg/fingerprints/hongkongkiwi/trusted
+            cat > /usr/local/etc/pkg/repos/hongkongkiwi.conf <<'EOF'
+            hongkongkiwi: {
+              url: "https://github.com/hongkongkiwi-home/opnsense-packages/releases/latest/download",
+              enabled: yes,
+              signature_type: "FINGERPRINTS",
+              fingerprints: "/usr/local/etc/pkg/fingerprints/hongkongkiwi"
+            }
+            EOF
+            # use the fingerprint asset exactly as a user would receive it
+            fetch -qo /tmp/fp.txt https://github.com/hongkongkiwi-home/opnsense-packages/releases/latest/download/hongkongkiwi-fingerprint.txt
+            echo "-- fingerprint asset contents:"
+            cat /tmp/fp.txt
+            cp /tmp/fp.txt /usr/local/etc/pkg/fingerprints/hongkongkiwi/trusted/hongkongkiwi-home
+            echo "== pkg update (signature-verified):"
+            pkg update && echo "PKG UPDATE OK" || { echo "PKG UPDATE FAILED"; exit 1; }
+            echo "== pkg search:"
+            pkg search -g --repository hongkongkiwi 'os-*'
+            echo "== meta.conf we serve:"
+            fetch -qo - https://github.com/hongkongkiwi-home/opnsense-packages/releases/latest/download/meta.conf
