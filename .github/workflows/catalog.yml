@@ -72,14 +72,15 @@ jobs:
             pkg repo dist rsa:signing_key.pem
             ls -lh dist/
 
-      - name: Remove signing key
+      - name: Publish public key and remove signing key
         if: always()
-        run: rm -f signing_key.pem
+        run: |
+          openssl rsa -in signing_key.pem -pubout -out hongkongkiwi-public.pem
+          rm -f signing_key.pem
 
       - name: Stage client bootstrap files
         run: |
-          openssl rsa -in signing_key.pem -pubout -out dist/hongkongkiwi-public.pem 2>/dev/null
-          cp bootstrap.sh hongkongkiwi.conf hongkongkiwi-fingerprint.txt dist/
+          cp bootstrap.sh hongkongkiwi.conf hongkongkiwi-fingerprint.txt hongkongkiwi-public.pem dist/
 
       - name: Publish rolling catalog release
         env:
