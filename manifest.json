@@ -1,0 +1,45 @@
+{
+  "$comment": "hongkongkiwi-home OPNsense plugin catalog. The catalog workflow (`.github/workflows/catalog.yml`) downloads the latest published `*.pkg` from each repo below and repacks them into a single signed pkg repository published as the rolling `pkg-catalog` release. Add a new plugin by appending an entry here.",
+  "plugins": [
+    {
+      "repo": "opnsense-os-proxycheap",
+      "package": "os-proxycheap",
+      "description": "Proxy-Cheap Account Sync & Policy Routing (PF + Xray-core)"
+    },
+    {
+      "repo": "opnsense-os-rustdesk-server",
+      "package": "os-rustdesk-server",
+      "description": "RustDesk Self-Hosted ID/Rendezvous (hbbs) & Relay (hbbr) Server"
+    },
+    {
+      "repo": "opnsense-os-rustpbx",
+      "package": "os-rustpbx",
+      "description": "RustPBX - lightweight SIP PBX and registrar written in Rust"
+    },
+    {
+      "repo": "opnsense-os-smartone-aon-bridge",
+      "package": "os-smartone-aon-bridge",
+      "description": "SmarTone Add-on Numbers SMS to WhatsApp bridge (WAHA)"
+    },
+    {
+      "repo": "opnsense-os-stealth-tunnels",
+      "package": "os-stealth-tunnels",
+      "description": "Stealth Tunnels (VLESS+Reality, Hysteria2, AmneziaWG, Residential Exit Nodes)"
+    },
+    {
+      "repo": "opnsense-os-turn",
+      "package": "os-turn",
+      "description": "Authenticated STUN/TURN server for WebRTC signalling (coturn or native Rust engine)"
+    },
+    {
+      "repo": "opnsense-os-wechat-bridge",
+      "package": "os-wechat-bridge",
+      "description": "Always-on WeChat (iLink) bridge with a REST and SSE API"
+    },
+    {
+      "repo": "opnsense-os-whatsapp-bridge",
+      "package": "os-whatsapp-bridge",
+      "description": "Always-on WhatsApp bridge with a REST and SSE API (whatsapp-rust)"
+    }
+  ]
+}

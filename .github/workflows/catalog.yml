@@ -1,0 +1,93 @@
+name: Package Catalog
+
+# Rebuilds the signed pkg repository catalog published as the rolling
+# `pkg-catalog` release. Triggered by plugin releases (repository_dispatch),
+# manually, and weekly as a safety net.
+
+on:
+  repository_dispatch:
+    types: [pkg-published]
+  workflow_dispatch:
+  schedule:
+    - cron: "0 4 * * 1" # Mondays 04:00 UTC
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pkg-catalog
+  cancel-in-progress: false
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (SHA-256)
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git fetch --depth=1 origin "${{ github.sha }}"
+          git checkout --detach FETCH_HEAD
+
+      - name: Download latest packages from plugin repos
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p dist
+          while read -r repo; do
+            [ -z "$repo" ] && continue
+            echo "::group::$repo"
+            if ! gh release download -R "hongkongkiwi-home/$repo" -p '*.pkg' -D dist --clobber; then
+              echo "::warning::no published release assets for $repo (skipped)"
+            fi
+            echo "::endgroup::"
+          done < <(jq -r '.plugins[].repo // empty' manifest.json)
+          if [ -z "$(find dist -name '*.pkg' -print -quit)" ]; then
+            echo "::error::no .pkg files collected from any repo"
+            exit 1
+          fi
+          ls -lh dist/
+
+      - name: Restore catalog signing key
+        env:
+          PKG_SIGNING_KEY_B64: ${{ secrets.PKG_SIGNING_KEY }}
+        run: |
+          if [ -z "$PKG_SIGNING_KEY_B64" ]; then
+            echo "::error::secret PKG_SIGNING_KEY is not set (see README: Security)"
+            exit 1
+          fi
+          printf '%s' "$PKG_SIGNING_KEY_B64" | base64 -d > signing_key.pem
+          chmod 600 signing_key.pem
+
+      - name: Build signed pkg repository catalog (FreeBSD)
+        uses: vmactions/freebsd-vm@v1
+        with:
+          release: "14.2"
+          usesh: true
+          prepare: |
+            pkg --version || env ASSUME_ALWAYS_YES=yes pkg bootstrap
+          run: |
+            pkg repo dist signing_key.pem
+            ls -lh dist/
+
+      - name: Remove signing key
+        if: always()
+        run: rm -f signing_key.pem
+
+      - name: Stage client bootstrap files
+        run: cp bootstrap.sh hongkongkiwi.conf hongkongkiwi-fingerprint.txt dist/
+
+      - name: Publish rolling catalog release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view pkg-catalog -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload pkg-catalog dist/* --clobber
+            gh release edit pkg-catalog --latest
+          else
+            gh release create pkg-catalog dist/* \
+              --title "OPNsense package catalog (rolling)" \
+              --notes "Auto-built signed pkg repository. \`releases/latest/download\` is the stable base URL used by \`hongkongkiwi.conf\`. Rebuilt on every plugin release and weekly." \
+              --latest
+          fi
+          echo "Catalog base URL: https://github.com/$GITHUB_REPOSITORY/releases/latest/download"
