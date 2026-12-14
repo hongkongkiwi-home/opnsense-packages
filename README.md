@@ -40,12 +40,14 @@ The result is a normal, signed pkg repository: no custom UI, no forking OPNsense
 
 | Plugin | Package | Description |
 | --- | --- | --- |
+| [Huawei Fibre Modem](https://github.com/hongkongkiwi-home/opnsense-huawei-fibre-modem) | `os-huawei-fibre-modem` | Huawei EchoLife & OptiXstar fibre ONT modem telemetry, controls, and dashboard widgets |
+| [AuthMonkey](https://github.com/hongkongkiwi-home/opnsense-os-authmonkey) | `os-authmonkey` | Self-hosted Rust identity provider and forward-auth gate for OPNsense |
 | [Proxy-Cheap Sync](https://github.com/hongkongkiwi-home/opnsense-os-proxycheap) | `os-proxycheap` | Proxy-Cheap Account Sync & Policy Routing (PF + Xray-core) |
 | [RustDesk Server](https://github.com/hongkongkiwi-home/opnsense-os-rustdesk-server) | `os-rustdesk-server` | RustDesk Self-Hosted ID/Rendezvous (hbbs) & Relay (hbbr) Server |
 | [RustPBX](https://github.com/hongkongkiwi-home/opnsense-os-rustpbx) | `os-rustpbx` | Lightweight SIP PBX and registrar written in Rust |
-| SmarTone AON Bridge *(private repo)* | `os-smartone-aon-bridge` | SmarTone Add-on Numbers SMS → WhatsApp bridge (WAHA) |
 | [Stealth Tunnels](https://github.com/hongkongkiwi-home/opnsense-os-stealth-tunnels) | `os-stealth-tunnels` | VLESS+Reality, Hysteria2, AmneziaWG, Residential Exit Nodes |
 | [STUN/TURN](https://github.com/hongkongkiwi-home/opnsense-os-turn) | `os-turn` | Authenticated STUN/TURN server for WebRTC signalling |
+| [UniFi Frontend](https://github.com/hongkongkiwi-home/opnsense-os-unifi-frontend) | `os-unifi-frontend` | Manage an existing UniFi Network Application from OPNsense with embedded console and MCP |
 | [WeChat Bridge](https://github.com/hongkongkiwi-home/opnsense-os-wechat-bridge) | `os-wechat-bridge` | Always-on WeChat (iLink) bridge with a REST and SSE API |
 | [WhatsApp Bridge](https://github.com/hongkongkiwi-home/opnsense-os-whatsapp-bridge) | `os-whatsapp-bridge` | Always-on WhatsApp bridge with a REST and SSE API |
 

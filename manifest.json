@@ -2,6 +2,16 @@
   "$comment": "hongkongkiwi-home OPNsense plugin catalog. The catalog workflow (`.github/workflows/catalog.yml`) downloads the latest published `*.pkg` from each repo below and repacks them into a single signed pkg repository published as the rolling `pkg-catalog` release. Add a new plugin by appending an entry here.",
   "plugins": [
     {
+      "repo": "opnsense-huawei-fibre-modem",
+      "package": "os-huawei-fibre-modem",
+      "description": "Huawei EchoLife & OptiXstar fibre ONT modem telemetry, controls, and dashboard widgets"
+    },
+    {
+      "repo": "opnsense-os-authmonkey",
+      "package": "os-authmonkey",
+      "description": "Self-hosted Rust identity provider and forward-auth gate for OPNsense"
+    },
+    {
       "repo": "opnsense-os-proxycheap",
       "package": "os-proxycheap",
       "description": "Proxy-Cheap Account Sync & Policy Routing (PF + Xray-core)"
@@ -17,11 +27,6 @@
       "description": "RustPBX - lightweight SIP PBX and registrar written in Rust"
     },
     {
-      "repo": "opnsense-os-smartone-aon-bridge",
-      "package": "os-smartone-aon-bridge",
-      "description": "SmarTone Add-on Numbers SMS to WhatsApp bridge (WAHA)"
-    },
-    {
       "repo": "opnsense-os-stealth-tunnels",
       "package": "os-stealth-tunnels",
       "description": "Stealth Tunnels (VLESS+Reality, Hysteria2, AmneziaWG, Residential Exit Nodes)"
@@ -30,6 +35,11 @@
       "repo": "opnsense-os-turn",
       "package": "os-turn",
       "description": "Authenticated STUN/TURN server for WebRTC signalling (coturn or native Rust engine)"
+    },
+    {
+      "repo": "opnsense-os-unifi-frontend",
+      "package": "os-unifi-frontend",
+      "description": "Manage an existing UniFi Network Application from OPNsense with embedded console and MCP"
     },
     {
       "repo": "opnsense-os-wechat-bridge",
