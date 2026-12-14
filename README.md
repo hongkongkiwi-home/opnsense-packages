@@ -56,8 +56,7 @@ The catalog only contains plugins that have published releases; repos still in d
 Run as root on the firewall (ssh to your OPNsense box):
 
 ```sh
-curl -fsSL https://github.com/hongkongkiwi-home/opnsense-packages/releases/latest/download/bootstrap.sh -o /tmp/bootstrap.sh
-sh /tmp/bootstrap.sh
+fetch -o /tmp/bootstrap.sh https://github.com/hongkongkiwi-home/opnsense-packages/releases/latest/download/bootstrap.sh && sh /tmp/bootstrap.sh
 ```
 
 The script writes two files (repo config + signing fingerprint), runs `pkg update`, and lists everything available. Then open **Firmware → Plugins** in the web UI and install like any official plugin — or from the shell:
