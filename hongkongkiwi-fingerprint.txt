@@ -1,2 +1,0 @@
-function: sha256
-fingerprint: 9a32fb8d2ce81a10553ca29acf979f209464f98833090d81223ab4ea565ce727

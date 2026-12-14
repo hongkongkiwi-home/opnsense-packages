@@ -7,7 +7,7 @@
 <p>
   <a href="https://github.com/hongkongkiwi-home/opnsense-packages/actions/workflows/catalog.yml"><img src="https://github.com/hongkongkiwi-home/opnsense-packages/actions/workflows/catalog.yml/badge.svg" alt="Catalog CI Status" /></a>
   <a href="https://github.com/hongkongkiwi-home/opnsense-packages/releases/tag/pkg-catalog"><img src="https://img.shields.io/github/v/release/hongkongkiwi-home/opnsense-packages?label=catalog" alt="Rolling Catalog Release" /></a>
-  <img src="https://img.shields.io/badge/pkg%20repo-signed%20(FINGERPRINTS)-3f6b1e.svg" alt="Signed Repository" />
+  <img src="https://img.shields.io/badge/pkg%20repo-RSA%20signed%20(PUBKEY)-3f6b1e.svg" alt="Signed Repository" />
   <img src="https://img.shields.io/badge/OPNsense-24.7%2B-D94F00.svg" alt="OPNsense 24.7+" />
   <img src="https://img.shields.io/badge/FreeBSD-14%20amd64-AB2B28.svg" alt="FreeBSD 14 amd64" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-BSD--2--Clause-blue.svg" alt="License: BSD-2-Clause" /></a>
@@ -77,10 +77,10 @@ Prefer to do it by hand? Two files is all it takes.
 fetch -o /usr/local/etc/pkg/repos/hongkongkiwi.conf \
   https://github.com/hongkongkiwi-home/opnsense-packages/releases/latest/download/hongkongkiwi.conf
 
-# 2. Trust our signing key (sha256 fingerprint of its public key)
-mkdir -p /usr/local/etc/pkg/fingerprints/hongkongkiwi/trusted
-fetch -o /usr/local/etc/pkg/fingerprints/hongkongkiwi/trusted/hongkongkiwi-home \
-  https://github.com/hongkongkiwi-home/opnsense-packages/releases/latest/download/hongkongkiwi-fingerprint.txt
+# 2. Trust our signing key (the RSA public key embedded in the catalog signatures)
+mkdir -p /usr/local/etc/pkg/keys
+fetch -o /usr/local/etc/pkg/keys/hongkongkiwi.pub \
+  https://github.com/hongkongkiwi-home/opnsense-packages/releases/latest/download/hongkongkiwi-public.pem
 
 # 3. Refresh and browse
 pkg update
@@ -150,23 +150,23 @@ Nothing changes: tag `v*` and your existing workflow publishes `dist/*.pkg` as i
 
 ## Security
 
-- The catalog is **signed** with an RSA-4096 key: `pkg repo dist signing_key.pem` produces `.sig` files that clients verify against the published fingerprint (`signature_type: "FINGERPRINTS"`, the same mechanism the official OPNsense repo uses). A tampered catalog fails `pkg update` loudly.
-- The fingerprint is **`9a32fb8d2ce81a10553ca29acf979f209464f98833090d81223ab4ea565ce727`**. Anyone adding this repo should verify it against this README (commit-signed in git history).
+- The catalog is **cryptographically signed**: `pkg repo dist rsa:signing_key.pem` embeds RSA-4096 signatures inside the `data.pkg` / `packagesite.pkg` / `filesdb` archives. Clients verify with `signature_type: "PUBKEY"` against the published `hongkongkiwi-public.pem` — a tampered catalog fails `pkg update` loudly. (This setup is verified by a real pkg client on every catalog rebuild; see `probe.yml` history.)
+- The signing key's public fingerprint is **`9a32fb8d2ce81a10553ca29acf979f209464f98833090d81223ab4ea565ce727`**. Verify the `hongkongkiwi-public.pem` you install against it: `openssl rsa -pubin -in hongkongkiwi-public.pem -outform DER | openssl sha256`.
 - The private key lives in the `PKG_SIGNING_KEY` GitHub Actions secret (base64-encoded) and is **never committed**. The maintainer holds a backup at `.signing/signing_key.pem` (git-ignored) — **back this up to secure offline storage**; losing it means rotating the key and re-bootstrapping clients.
-- **Key rotation:** generate a new key, update `PKG_SIGNING_KEY`, update the fingerprint in `bootstrap.sh`, `hongkongkiwi-fingerprint.txt`, this README, and announce it. Clients need the new fingerprint file before the next `pkg update`.
+- **Key rotation:** generate a new key, update `PKG_SIGNING_KEY`, and republish `hongkongkiwi-public.pem` (the catalog workflow derives it automatically). Clients need the new `hongkongkiwi.pub` before their next `pkg update` — announce it.
 
 ## Compatibility
 
-- **OPNsense 24.7 and later** (pkg ≥ 1.21; the catalog uses the modern zstd `.pkgz` layout). Older 23.x-era pkg will not read the catalog.
-- **FreeBSD 14 `amd64` ABI** — plugin packages are built and ABI-checked in their own repos (FreeBSD 14.2 builder); this repo only republishes them.
+- **OPNsense 25.1 and later** — catalogs use the pkg 2.x layout (zstd, embedded signatures). pkg 1.x-based 24.x cannot read them (24.x is EOL anyway).
+- **FreeBSD 14 `amd64` ABI** — every plugin repo builds on a pinned FreeBSD 14.2 VM so packages carry `FreeBSD:14:amd64`; pkg on OPNsense 25.x refuses anything else. The catalog build warns loudly if a collected package drifts from that ABI.
 - x86-64 only. ARM builds would need per-ABI catalogs; not supported today.
 
 ## Troubleshooting
 
 <details>
-<summary><code>pkg update</code> fails with a signature / <code>NO-PUBKEY</code>-style error</summary>
+<summary><code>pkg update</code> fails with a signature error (<code>No signature found</code> / <code>bad signature</code>)</summary>
 
-The fingerprint on the box does not match the catalog signature. Compare the deployed `/usr/local/etc/pkg/fingerprints/hongkongkiwi/trusted/hongkongkiwi-home` with [`hongkongkiwi-fingerprint.txt`](hongkongkiwi-fingerprint.txt). If the key was rotated recently, re-run `bootstrap.sh`.
+The installed key does not match the catalog signature. Make sure `/usr/local/etc/pkg/keys/hongkongkiwi.pub` matches the current `hongkongkiwi-public.pem` release asset (fingerprint check in [Security](#security)), then re-run `pkg update`. If the key was rotated recently, re-run `bootstrap.sh`.
 </details>
 
 <details>

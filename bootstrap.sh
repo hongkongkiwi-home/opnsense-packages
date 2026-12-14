@@ -11,13 +11,12 @@ set -eu
 REPO_NAME="hongkongkiwi"
 REPO_URL="https://github.com/hongkongkiwi-home/opnsense-packages/releases/latest/download"
 REPO_CONF="/usr/local/etc/pkg/repos/${REPO_NAME}.conf"
-FP_DIR="/usr/local/etc/pkg/fingerprints/${REPO_NAME}/trusted"
-FP_FILE="${FP_DIR}/hongkongkiwi-home"
-FINGERPRINT="9a32fb8d2ce81a10553ca29acf979f209464f98833090d81223ab4ea565ce727"
+KEY_DIR="/usr/local/etc/pkg/keys"
+KEY_FILE="${KEY_DIR}/hongkongkiwi.pub"
 
 [ "$(id -u)" = "0" ] || { echo "ERROR: run as root (ssh root@<opnsense>)" >&2; exit 1; }
 
-mkdir -p "$(dirname "$REPO_CONF")" "$FP_DIR"
+mkdir -p "$(dirname "$REPO_CONF")" "$KEY_DIR"
 
 cat > "$REPO_CONF" <<EOF
 # hongkongkiwi-home community package repository (installed by bootstrap.sh).
@@ -25,17 +24,16 @@ cat > "$REPO_CONF" <<EOF
 ${REPO_NAME}: {
     url: "${REPO_URL}",
     enabled: yes,
-    signature_type: "FINGERPRINTS",
-    fingerprints: "/usr/local/etc/pkg/fingerprints/${REPO_NAME}"
+    signature_type: "PUBKEY",
+    pubkey: "${KEY_FILE}"
 }
 EOF
 
-cat > "$FP_FILE" <<EOF
-function: sha256
-fingerprint: ${FINGERPRINT}
-EOF
-
-chmod 0644 "$REPO_CONF" "$FP_FILE"
+fetch -o "$KEY_FILE" "${REPO_URL}/hongkongkiwi-public.pem" || {
+  echo "ERROR: could not fetch the repository public key from ${REPO_URL}" >&2
+  exit 1
+}
+chmod 0644 "$REPO_CONF" "$KEY_FILE"
 
 echo ">> Refreshing package catalogs..."
 pkg update
@@ -51,5 +49,5 @@ Done. Open Firmware -> Plugins in the OPNsense web UI to install plugins, or run
 
 To unsubscribe:
     rm /usr/local/etc/pkg/repos/hongkongkiwi.conf
-    rm -r /usr/local/etc/pkg/fingerprints/hongkongkiwi
+    rm /usr/local/etc/pkg/keys/hongkongkiwi.pub
 EOT
