@@ -2,13 +2,13 @@
 
 # OPNsense Packages (`opnsense-packages`)
 
-**One signed pkg repository for every OPNsense plugin built by `hongkongkiwi-home`. Add a single repo file to your firewall and all of our plugins appear in Firmware → Plugins, with native GUI install and update buttons.**
+**One signed pkg repository for every OPNsense plugin built by [`hongkongkiwi-home`](https://github.com/hongkongkiwi-home). Add a single repo file to your firewall and all of our plugins appear in Firmware → Plugins, with native GUI install and update buttons.**
 
 <p>
   <a href="https://github.com/hongkongkiwi-home/opnsense-packages/actions/workflows/catalog.yml"><img src="https://github.com/hongkongkiwi-home/opnsense-packages/actions/workflows/catalog.yml/badge.svg" alt="Catalog CI Status" /></a>
   <a href="https://github.com/hongkongkiwi-home/opnsense-packages/releases/tag/pkg-catalog"><img src="https://img.shields.io/github/v/release/hongkongkiwi-home/opnsense-packages?label=catalog" alt="Rolling Catalog Release" /></a>
   <img src="https://img.shields.io/badge/pkg%20repo-RSA%20signed%20(PUBKEY)-3f6b1e.svg" alt="Signed Repository" />
-  <img src="https://img.shields.io/badge/OPNsense-24.7%2B-D94F00.svg" alt="OPNsense 24.7+" />
+  <img src="https://img.shields.io/badge/OPNsense-25.1%2B-D94F00.svg" alt="OPNsense 25.1+" />
   <img src="https://img.shields.io/badge/FreeBSD-14%20amd64-AB2B28.svg" alt="FreeBSD 14 amd64" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-BSD--2--Clause-blue.svg" alt="License: BSD-2-Clause" /></a>
 </p>
@@ -43,13 +43,13 @@ The result is a normal, signed pkg repository: no custom UI, no forking OPNsense
 | [Proxy-Cheap Sync](https://github.com/hongkongkiwi-home/opnsense-os-proxycheap) | `os-proxycheap` | Proxy-Cheap Account Sync & Policy Routing (PF + Xray-core) |
 | [RustDesk Server](https://github.com/hongkongkiwi-home/opnsense-os-rustdesk-server) | `os-rustdesk-server` | RustDesk Self-Hosted ID/Rendezvous (hbbs) & Relay (hbbr) Server |
 | [RustPBX](https://github.com/hongkongkiwi-home/opnsense-os-rustpbx) | `os-rustpbx` | Lightweight SIP PBX and registrar written in Rust |
-| [SmarTone AON Bridge](https://github.com/hongkongkiwi-home/opnsense-os-smartone-aon-bridge) | `os-smartone-aon-bridge` | SmarTone Add-on Numbers SMS → WhatsApp bridge (WAHA) |
+| SmarTone AON Bridge *(private repo)* | `os-smartone-aon-bridge` | SmarTone Add-on Numbers SMS → WhatsApp bridge (WAHA) |
 | [Stealth Tunnels](https://github.com/hongkongkiwi-home/opnsense-os-stealth-tunnels) | `os-stealth-tunnels` | VLESS+Reality, Hysteria2, AmneziaWG, Residential Exit Nodes |
 | [STUN/TURN](https://github.com/hongkongkiwi-home/opnsense-os-turn) | `os-turn` | Authenticated STUN/TURN server for WebRTC signalling |
 | [WeChat Bridge](https://github.com/hongkongkiwi-home/opnsense-os-wechat-bridge) | `os-wechat-bridge` | Always-on WeChat (iLink) bridge with a REST and SSE API |
 | [WhatsApp Bridge](https://github.com/hongkongkiwi-home/opnsense-os-whatsapp-bridge) | `os-whatsapp-bridge` | Always-on WhatsApp bridge with a REST and SSE API |
 
-The catalog only contains plugins that have published releases; repos still in development appear automatically once they tag `v*`. The authoritative list lives in [`manifest.json`](manifest.json).
+The catalog only serves public plugins that have published `v*` releases (repos still in development appear automatically once they tag a release). Currently published packages include `os-rustdesk-server` and `os-whatsapp-bridge`; check the [`pkg-catalog` release](https://github.com/hongkongkiwi-home/opnsense-packages/releases/tag/pkg-catalog) for the live asset list. The authoritative manifest lives in [`manifest.json`](manifest.json).
 
 ## Quick Start
 
@@ -62,7 +62,7 @@ fetch -o /tmp/bootstrap.sh https://github.com/hongkongkiwi-home/opnsense-package
 The script writes two files (repo config + signing key), runs `pkg update`, and lists everything available. Then open **Firmware → Plugins** in the web UI and install like any official plugin — or from the shell:
 
 ```sh
-pkg install os-stealth-tunnels
+pkg install os-rustdesk-server
 ```
 
 Updates are ordinary pkg upgrades: `pkg upgrade`, or the usual firmware/updates UI flow.
@@ -138,18 +138,18 @@ Nothing changes: tag `v*` and your existing workflow publishes `dist/*.pkg` as i
             -d '{"event_type":"pkg-published"}'
 ```
 
-`PACKAGES_TOKEN` is a fine-grained PAT scoped to **only** `opnsense-packages` with **Actions: Read and write** permission (that is what `repository_dispatch` requires). Classic PATs with `repo` scope also work but are broader than needed. All plugin repos in the org already carry this step.
+`PACKAGES_TOKEN` is a fine-grained PAT scoped to **only** `opnsense-packages` with **Contents: Read and write** permission (that is what `repository_dispatch` requires). Classic PATs with `repo` scope also work but are broader than needed. All plugin repos in the org already carry this step.
 
 ### Adding a new plugin
 
-1. Repo follows the org layout: `Makefile` (`PLUGIN_NAME=os-…`), `pkg-descr`, `scripts/build-pkg.sh`, and a release workflow that attaches `dist/*.pkg` to a `v*` release. Copy `opnsense-os-rustdesk-server` as the reference.
+1. Repo follows the org layout: `Makefile` (`PLUGIN_NAME=os-…`), `pkg-descr`, `scripts/build-pkg.sh`, and a release workflow that attaches `dist/*.pkg` to a `v*` release. Copy [`opnsense-os-rustdesk-server`](https://github.com/hongkongkiwi-home/opnsense-os-rustdesk-server) as the reference.
 2. Add the notify step above to the release job.
 3. Append an entry to [`manifest.json`](manifest.json) (`repo`, `package`, `description`).
-4. Run the **Package Catalog** workflow once (Actions → Package Catalog → Run) — done; it is now in the catalog forever after.
+4. Run the [**Package Catalog**](https://github.com/hongkongkiwi-home/opnsense-packages/actions/workflows/catalog.yml) workflow once (Actions → Package Catalog → Run) — done; it is now in the catalog forever after.
 
 ## Security
 
-- The catalog is **cryptographically signed**: `pkg repo dist rsa:signing_key.pem` embeds RSA-4096 signatures inside the `data.pkg` / `packagesite.pkg` / `filesdb` archives. Clients verify with `signature_type: "PUBKEY"` against the published `hongkongkiwi-public.pem` — a tampered catalog fails `pkg update` loudly. (This setup is verified by a real pkg client on every catalog rebuild; see `probe.yml` history.)
+- The catalog is **cryptographically signed**: `pkg repo dist rsa:signing_key.pem` embeds RSA-4096 signatures inside the `data.pkg` and `packagesite.pkg` archives. Clients verify with `signature_type: "PUBKEY"` against the published `hongkongkiwi-public.pem` — a tampered catalog fails `pkg update` loudly. (End-to-end client verification in a fresh FreeBSD 14.2 VM is provided by the manual [Bootstrap verification](.github/workflows/bootstrap-verify.yml) workflow.)
 - The signing key's public fingerprint is **`9a32fb8d2ce81a10553ca29acf979f209464f98833090d81223ab4ea565ce727`**. Verify the `hongkongkiwi-public.pem` you install against it: `openssl rsa -pubin -in hongkongkiwi-public.pem -outform DER | openssl sha256`.
 - The private key lives in the `PKG_SIGNING_KEY` GitHub Actions secret (base64-encoded) and is **never committed**. The maintainer holds a backup at `.signing/signing_key.pem` (git-ignored) — **back this up to secure offline storage**; losing it means rotating the key and re-bootstrapping clients.
 - **Key rotation:** generate a new key, update `PKG_SIGNING_KEY`, and republish `hongkongkiwi-public.pem` (the catalog workflow derives it automatically). Clients need the new `hongkongkiwi.pub` before their next `pkg update` — announce it.
@@ -196,6 +196,7 @@ Catalog rebuilds trigger on each plugin release (instant with `PACKAGES_TOKEN`, 
 
 ## Repositories
 
+- Organization: [`hongkongkiwi-home`](https://github.com/hongkongkiwi-home) — home of all plugins and tooling.
 - Plugins: [`hongkongkiwi-home/opnsense-os-*`](https://github.com/orgs/hongkongkiwi-home/repositories) — one repo per plugin, each with its own CI, releases and documentation.
 - This repo: catalog aggregation, signing, bootstrap tooling and this listing. Issues about *a specific plugin* belong on that plugin's repo; issues about installation or the catalog belong here.
 
