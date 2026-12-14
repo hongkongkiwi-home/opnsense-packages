@@ -15,8 +15,27 @@ jobs:
           prepare: |
             env ASSUME_ALWAYS_YES=yes pkg bootstrap >/dev/null 2>&1 || true
           run: |
-            echo "== builder/client pkg: $(pkg --version)"
-            mkdir -p /usr/local/etc/pkg/repos /usr/local/etc/pkg/fingerprints/hongkongkiwi/trusted
+            B="https://github.com/hongkongkiwi-home/opnsense-packages/releases/latest/download"
+            echo "== client pkg: $(pkg --version)"
+            fetch -qo /tmp/hongkongkiwi-public.pem "$B/hongkongkiwi-public.pem" || { echo "no pubkey asset yet"; exit 1; }
+            mkdir -p /usr/local/etc/pkg/repos /usr/local/etc/pkg/keys
+
+            echo "=== TEST 1: signature_type PUBKEY ==="
+            cat > /usr/local/etc/pkg/repos/hongkongkiwi.conf <<'EOF'
+            hongkongkiwi: {
+              url: "https://github.com/hongkongkiwi-home/opnsense-packages/releases/latest/download",
+              enabled: yes,
+              signature_type: "PUBKEY",
+              pubkey: "/usr/local/etc/pkg/keys/hongkongkiwi.pub"
+            }
+            EOF
+            cp /tmp/hongkongkiwi-public.pem /usr/local/etc/pkg/keys/hongkongkiwi.pub
+            pkg update && echo "PUBKEY UPDATE OK" || echo "PUBKEY UPDATE FAILED"
+            pkg search -g --repository hongkongkiwi 'os-*'
+
+            echo "=== TEST 2: signature_type FINGERPRINTS ==="
+            mkdir -p /usr/local/etc/pkg/fingerprints/hongkongkiwi/trusted
+            fetch -qo /usr/local/etc/pkg/fingerprints/hongkongkiwi/trusted/hongkongkiwi-home "$B/hongkongkiwi-fingerprint.txt"
             cat > /usr/local/etc/pkg/repos/hongkongkiwi.conf <<'EOF'
             hongkongkiwi: {
               url: "https://github.com/hongkongkiwi-home/opnsense-packages/releases/latest/download",
@@ -25,14 +44,5 @@ jobs:
               fingerprints: "/usr/local/etc/pkg/fingerprints/hongkongkiwi"
             }
             EOF
-            # use the fingerprint asset exactly as a user would receive it
-            fetch -qo /tmp/fp.txt https://github.com/hongkongkiwi-home/opnsense-packages/releases/latest/download/hongkongkiwi-fingerprint.txt
-            echo "-- fingerprint asset contents:"
-            cat /tmp/fp.txt
-            cp /tmp/fp.txt /usr/local/etc/pkg/fingerprints/hongkongkiwi/trusted/hongkongkiwi-home
-            echo "== pkg update (signature-verified):"
-            pkg update && echo "PKG UPDATE OK" || { echo "PKG UPDATE FAILED"; exit 1; }
-            echo "== pkg search:"
-            pkg search -g --repository hongkongkiwi 'os-*'
-            echo "== meta.conf we serve:"
-            fetch -qo - https://github.com/hongkongkiwi-home/opnsense-packages/releases/latest/download/meta.conf
+            rm -rf /var/db/pkg/repo-hongkongkiwi* 2>/dev/null
+            pkg update && echo "FINGERPRINTS UPDATE OK" || echo "FINGERPRINTS UPDATE FAILED"

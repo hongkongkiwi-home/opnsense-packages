@@ -77,7 +77,9 @@ jobs:
         run: rm -f signing_key.pem
 
       - name: Stage client bootstrap files
-        run: cp bootstrap.sh hongkongkiwi.conf hongkongkiwi-fingerprint.txt dist/
+        run: |
+          openssl rsa -in signing_key.pem -pubout -out dist/hongkongkiwi-public.pem 2>/dev/null
+          cp bootstrap.sh hongkongkiwi.conf hongkongkiwi-fingerprint.txt dist/
 
       - name: Publish rolling catalog release
         env:
