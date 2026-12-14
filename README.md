@@ -59,7 +59,7 @@ Run as root on the firewall (ssh to your OPNsense box):
 fetch -o /tmp/bootstrap.sh https://github.com/hongkongkiwi-home/opnsense-packages/releases/latest/download/bootstrap.sh && sh /tmp/bootstrap.sh
 ```
 
-The script writes two files (repo config + signing fingerprint), runs `pkg update`, and lists everything available. Then open **Firmware → Plugins** in the web UI and install like any official plugin — or from the shell:
+The script writes two files (repo config + signing key), runs `pkg update`, and lists everything available. Then open **Firmware → Plugins** in the web UI and install like any official plugin — or from the shell:
 
 ```sh
 pkg install os-stealth-tunnels
@@ -99,10 +99,10 @@ flowchart LR
     DISP["repository_dispatch\npkg-published"] --> DL["Download latest\n*.pkg from every\nrepo in manifest.json"]
     CRON["Weekly schedule"] --> DL
     DL --> PKG["pkg repo\n(FreeBSD VM,\nRSA-signed catalog)"]
-    PKG --> ROLL["Rolling release\npkg-catalog\n(pkg + meta.conf +\npackagesite + digests + .sig)"]
+    PKG --> ROLL["Rolling release\npkg-catalog\n(meta.conf + data.pkg +\npackagesite, signatures embedded)"]
   end
   subgraph firewall["Your OPNsense"]
-    BOOT["bootstrap.sh\n(repo conf + fingerprint)"] --> UPD["pkg update"]
+    BOOT["bootstrap.sh\n(repo conf + signing key)"] --> UPD["pkg update"]
     UPD --> GUI["Firmware → Plugins\ninstall / upgrade buttons"]
   end
   REL -- "release published" --> DISP
@@ -111,7 +111,7 @@ flowchart LR
 
 Why it holds together:
 
-- **`releases/latest/download/<asset>`** is a flat, stable URL space. pkg resolves a repository as `<url>/meta.conf`, `<url>/packagesite.pkgz`, `<url>/digests.pkgz`, `<url>/<package>.pkg` — all of which are just release assets. One rolling release *is* the repository.
+- **`releases/latest/download/<asset>`** is a flat, stable URL space. pkg resolves a repository as `<url>/meta.conf`, `<url>/data.pkg`, `<url>/packagesite.pkg`, `<url>/<package>.pkg` — all of which are just release assets. One rolling release *is* the repository.
 - **The catalog is rebuilt from scratch** on every run: whatever each plugin's *latest* release contains is what the catalog serves. Nothing here builds plugin code; each plugin repo remains the source of truth for its own binary.
 - **The GUI needs nothing custom.** OPNsense's `FirmwareController` merges remote catalogs from every enabled repo and lists anything named `os-*` in the Plugins tab.
 
