@@ -67,7 +67,9 @@ jobs:
           prepare: |
             pkg --version || env ASSUME_ALWAYS_YES=yes pkg bootstrap
           run: |
-            pkg repo dist signing_key.pem
+            # pkg >= 2.x needs the signer-type prefix; signatures are embedded
+            # in the layout-2 archives (no .sig sidecars)
+            pkg repo dist rsa:signing_key.pem
             ls -lh dist/
 
       - name: Remove signing key
@@ -82,6 +84,10 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if gh release view pkg-catalog -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            # clear stale assets so the release mirrors this build exactly
+            # (repo file names can change across pkg versions)
+            gh release view pkg-catalog -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' \
+              | while read -r a; do gh release delete-asset pkg-catalog "$a" -R "$GITHUB_REPOSITORY" -y; done
             gh release upload pkg-catalog dist/* --clobber
             gh release edit pkg-catalog --latest
           else
