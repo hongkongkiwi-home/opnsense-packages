@@ -17,6 +17,11 @@
       "description": "AuthMonkey Identity Provider: forward-auth SSO with own user database, Google/GitHub/OIDC login"
     },
     {
+      "repo": "opnsense-os-cliproxyapi",
+      "package": "os-cliproxyapi",
+      "description": "AI API gateway for OPNsense (CLIProxyAPI and CLIProxyAPIPlus)"
+    },
+    {
       "repo": "opnsense-os-proxycheap",
       "package": "os-proxycheap",
       "description": "Proxy-Cheap Account Sync & Policy Routing (PF + Xray-core)"
