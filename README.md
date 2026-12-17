@@ -46,14 +46,13 @@ The result is a normal, signed pkg repository: no custom UI, no forking OPNsense
 | [Proxy-Cheap Sync](https://github.com/hongkongkiwi-opnsense/opnsense-os-proxycheap) | `os-proxycheap` | Proxy-Cheap Account Sync & Policy Routing (PF + Xray-core) |
 | [RustDesk Server](https://github.com/hongkongkiwi-opnsense/opnsense-os-rustdesk-server) | `os-rustdesk-server` | RustDesk Self-Hosted ID/Rendezvous (hbbs) & Relay (hbbr) Server |
 | [RustPBX](https://github.com/hongkongkiwi-opnsense/opnsense-os-rustpbx) | `os-rustpbx` | Lightweight SIP PBX and registrar written in Rust |
-| [SmarTone AON Bridge](https://github.com/hongkongkiwi-opnsense/opnsense-os-smartone-aon-bridge) | `os-smartone-aon-bridge` | SmarTone Add-on Numbers SMS → WhatsApp bridge (WAHA) |
 | [Stealth Tunnels](https://github.com/hongkongkiwi-opnsense/opnsense-os-stealth-tunnels) | `os-stealth-tunnels` | VLESS+Reality, Hysteria2, AmneziaWG, Residential Exit Nodes |
 | [STUN/TURN](https://github.com/hongkongkiwi-opnsense/opnsense-os-turn) | `os-turn` | Authenticated STUN/TURN server for WebRTC signalling |
 | [UniFi Frontend](https://github.com/hongkongkiwi-opnsense/opnsense-os-unifi-frontend) | `os-unifi-frontend` | Manage an existing UniFi Network Application from OPNsense with embedded console and MCP |
 | [WeChat Bridge](https://github.com/hongkongkiwi-opnsense/opnsense-os-wechat-bridge) | `os-wechat-bridge` | Always-on WeChat (iLink) bridge with a REST and SSE API |
 | [WhatsApp Bridge](https://github.com/hongkongkiwi-opnsense/opnsense-os-whatsapp-bridge) | `os-whatsapp-bridge` | Always-on WhatsApp bridge with a REST and SSE API |
 
-The catalog only serves public plugins that have published `v*` releases (repos still in development appear automatically once they tag a release). Currently published packages include `os-rustdesk-server` and `os-whatsapp-bridge`; check the [`pkg-catalog` release](https://github.com/hongkongkiwi-opnsense/opnsense-packages/releases/tag/pkg-catalog) for the live asset list. The authoritative manifest lives in [`manifest.json`](manifest.json).
+Only public plugin repositories are included in `manifest.json`; private repositories are intentionally excluded. The catalog only serves plugins that have published `v*` releases (repos still in development appear automatically once they tag a release). Currently published packages include `os-rustdesk-server` and `os-whatsapp-bridge`; check the [`pkg-catalog` release](https://github.com/hongkongkiwi-opnsense/opnsense-packages/releases/tag/pkg-catalog) for the live asset list. The authoritative manifest lives in [`manifest.json`](manifest.json).
 
 ## Quick Start
 
@@ -161,7 +160,7 @@ Nothing changes: tag `v*` and your existing workflow publishes `dist/*.pkg` as i
 ## Compatibility
 
 - **OPNsense 25.1 and later** — catalogs use the pkg 2.x layout (zstd, embedded signatures). pkg 1.x-based 24.x cannot read them (24.x is EOL anyway).
-- **FreeBSD 14 `amd64` ABI** — every plugin repo builds on a pinned FreeBSD 14.2 VM so packages carry `FreeBSD:14:amd64`; pkg on OPNsense 25.x refuses anything else. The catalog build warns loudly if a collected package drifts from that ABI.
+- **FreeBSD 14 `amd64` ABI** — every plugin repo builds on a pinned FreeBSD 14.2 VM so packages carry `FreeBSD:14:amd64`; pkg on OPNsense 25.x refuses anything else. The catalog build warns and skips collected packages whose embedded ABI is not `FreeBSD:14:amd64`.
 - x86-64 only. ARM builds would need per-ABI catalogs; not supported today.
 
 ## Troubleshooting
@@ -201,7 +200,7 @@ Catalog rebuilds trigger on each plugin release (instant with `PACKAGES_TOKEN`, 
 ## Repositories
 
 - Organization: [`hongkongkiwi-opnsense`](https://github.com/hongkongkiwi-opnsense) — home of all plugins and tooling.
-- Plugins: [`hongkongkiwi-opnsense/opnsense-os-*`](https://github.com/orgs/hongkongkiwi-opnsense/repositories) — one repo per plugin, each with its own CI, releases and documentation.
+- Plugins: [`hongkongkiwi-opnsense/opnsense-os-*` and `opnsense-*`](https://github.com/orgs/hongkongkiwi-opnsense/repositories) — one public repo per plugin, each with its own CI, releases and documentation.
 - This repo: catalog aggregation, signing, bootstrap tooling and this listing. Issues about *a specific plugin* belong on that plugin's repo; issues about installation or the catalog belong here.
 
 ## License

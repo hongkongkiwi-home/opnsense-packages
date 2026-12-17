@@ -67,14 +67,20 @@ jobs:
           prepare: |
             pkg --version || env ASSUME_ALWAYS_YES=yes pkg bootstrap
           run: |
-            # report each package's ABI; OPNsense 25.x needs FreeBSD:14:amd64
+            # keep only FreeBSD:14:amd64 packages: OPNsense 25.x/26.x amd64 refuses other ABIs
             for p in dist/*.pkg; do
+              [ -e "$p" ] || continue
               abi=$(tar -xOf "$p" +COMPACT_MANIFEST 2>/dev/null | grep -o '"abi":"[^"]*"' | cut -d'"' -f4)
               echo "$p -> ${abi:-unknown ABI}"
               if [ "$abi" != "FreeBSD:14:amd64" ]; then
-                echo "::warning::$p has ABI ${abi:-unknown}; current OPNsense requires FreeBSD:14:amd64 and will refuse this package"
+                echo "::warning::skipping $p (ABI ${abi:-unknown}; OPNsense 25.x requires FreeBSD:14:amd64)"
+                rm -f "$p"
               fi
             done
+            if [ -z "$(find dist -name '*.pkg' -print -quit)" ]; then
+              echo "::error::no FreeBSD:14:amd64 packages left after ABI filtering"
+              exit 1
+            fi
             # pkg >= 2.x needs the signer-type prefix; signatures are embedded
             # in the layout-2 archives (no .sig sidecars)
             pkg repo dist rsa:signing_key.pem

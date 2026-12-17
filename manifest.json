@@ -1,5 +1,5 @@
 {
-  "$comment": "hongkongkiwi-opnsense OPNsense plugin catalog. The catalog workflow (`.github/workflows/catalog.yml`) downloads the latest published `*.pkg` from each repo below and repacks them into a single signed pkg repository published as the rolling `pkg-catalog` release. Add a new plugin by appending an entry here.",
+  "$comment": "hongkongkiwi-opnsense OPNsense plugin catalog. The catalog workflow (`.github/workflows/catalog.yml`) downloads the latest published `*.pkg` from each repo below and repacks them into a single signed pkg repository published as the rolling `pkg-catalog` release. Add public plugins only by appending an entry here; private repositories are excluded.",
   "plugins": [
     {
       "repo": "opnsense-huawei-fibre-modem",
@@ -30,11 +30,6 @@
       "repo": "opnsense-os-rustpbx",
       "package": "os-rustpbx",
       "description": "RustPBX - lightweight SIP PBX and registrar written in Rust"
-    },
-    {
-      "repo": "opnsense-os-smartone-aon-bridge",
-      "package": "os-smartone-aon-bridge",
-      "description": "SmarTone Add-on Numbers SMS to WhatsApp bridge (WAHA)"
     },
     {
       "repo": "opnsense-os-stealth-tunnels",
