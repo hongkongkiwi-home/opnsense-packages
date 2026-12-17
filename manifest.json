@@ -1,15 +1,20 @@
 {
-  "$comment": "hongkongkiwi-home OPNsense plugin catalog. The catalog workflow (`.github/workflows/catalog.yml`) downloads the latest published `*.pkg` from each repo below and repacks them into a single signed pkg repository published as the rolling `pkg-catalog` release. Add a new plugin by appending an entry here.",
+  "$comment": "hongkongkiwi-opnsense OPNsense plugin catalog. The catalog workflow (`.github/workflows/catalog.yml`) downloads the latest published `*.pkg` from each repo below and repacks them into a single signed pkg repository published as the rolling `pkg-catalog` release. Add a new plugin by appending an entry here.",
   "plugins": [
     {
       "repo": "opnsense-huawei-fibre-modem",
       "package": "os-huawei-fibre-modem",
-      "description": "Huawei EchoLife & OptiXstar fibre ONT modem telemetry, controls, and dashboard widgets"
+      "description": "Huawei EchoLife / OptiXstar Fibre ONT monitoring and management"
+    },
+    {
+      "repo": "opnsense-os-anisette-v3-server",
+      "package": "os-anisette-v3-server",
+      "description": "Anisette v3 Server for SideStore, LiveContainer and AltServer"
     },
     {
       "repo": "opnsense-os-authmonkey",
       "package": "os-authmonkey",
-      "description": "Self-hosted Rust identity provider and forward-auth gate for OPNsense"
+      "description": "AuthMonkey Identity Provider: forward-auth SSO with own user database, Google/GitHub/OIDC login"
     },
     {
       "repo": "opnsense-os-proxycheap",
@@ -27,6 +32,11 @@
       "description": "RustPBX - lightweight SIP PBX and registrar written in Rust"
     },
     {
+      "repo": "opnsense-os-smartone-aon-bridge",
+      "package": "os-smartone-aon-bridge",
+      "description": "SmarTone Add-on Numbers SMS to WhatsApp bridge (WAHA)"
+    },
+    {
       "repo": "opnsense-os-stealth-tunnels",
       "package": "os-stealth-tunnels",
       "description": "Stealth Tunnels (VLESS+Reality, Hysteria2, AmneziaWG, Residential Exit Nodes)"
@@ -39,7 +49,7 @@
     {
       "repo": "opnsense-os-unifi-frontend",
       "package": "os-unifi-frontend",
-      "description": "Manage an existing UniFi Network Application from OPNsense with embedded console and MCP"
+      "description": "UniFi controller frontend: devices, clients, WLANs, networks, firewall, console and MCP"
     },
     {
       "repo": "opnsense-os-wechat-bridge",

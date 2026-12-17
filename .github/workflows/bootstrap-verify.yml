@@ -15,5 +15,5 @@ jobs:
           prepare: |
             env ASSUME_ALWAYS_YES=yes pkg bootstrap >/dev/null 2>&1 || true
           run: |
-            fetch -o /tmp/bootstrap.sh https://github.com/hongkongkiwi-home/opnsense-packages/releases/latest/download/bootstrap.sh
+            fetch -o /tmp/bootstrap.sh https://github.com/hongkongkiwi-opnsense/opnsense-packages/releases/latest/download/bootstrap.sh
             sh /tmp/bootstrap.sh
