@@ -53,7 +53,7 @@ The result is a normal, signed pkg repository: no custom UI, no forking OPNsense
 | [WeChat Bridge](https://github.com/hongkongkiwi-opnsense/opnsense-os-wechat-bridge) | `os-wechat-bridge` | Always-on WeChat (iLink) bridge with a REST and SSE API |
 | [WhatsApp Bridge](https://github.com/hongkongkiwi-opnsense/opnsense-os-whatsapp-bridge) | `os-whatsapp-bridge` | Always-on WhatsApp bridge with a REST and SSE API |
 
-Only public plugin repositories are included in `manifest.json`; private repositories are intentionally excluded. The catalog only serves plugins that have published `v*` releases (repos still in development appear automatically once they tag a release). Currently published packages include `os-rustdesk-server` and `os-whatsapp-bridge`; check the [`pkg-catalog` release](https://github.com/hongkongkiwi-opnsense/opnsense-packages/releases/tag/pkg-catalog) for the live asset list. The authoritative manifest lives in [`manifest.json`](manifest.json).
+Only public plugin repositories are included in `manifest.json`; private repositories are intentionally excluded. The catalog only serves plugins that have published `v*` releases (repos still in development appear automatically once they tag a release). Currently published packages include `os-rustdesk-server`, `os-whatsapp-bridge`, and `os-cliproxyapi`; check the [`pkg-catalog` release](https://github.com/hongkongkiwi-opnsense/opnsense-packages/releases/tag/pkg-catalog) for the live asset list. The authoritative manifest lives in [`manifest.json`](manifest.json).
 
 ## Quick Start
 
