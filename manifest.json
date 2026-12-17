@@ -60,6 +60,11 @@
       "repo": "opnsense-os-whatsapp-bridge",
       "package": "os-whatsapp-bridge",
       "description": "Always-on WhatsApp bridge with a REST and SSE API (whatsapp-rust)"
+    },
+    {
+      "repo": "opnsense-os-routerchat",
+      "package": "os-routerchat",
+      "description": "RouterChat: on-router ChatOps assistant with reviewed, reversible OPNsense change plans"
     }
   ]
 }
