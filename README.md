@@ -52,7 +52,7 @@ The result is a normal, signed pkg repository: no custom UI, no forking OPNsense
 | [UniFi Frontend](https://github.com/hongkongkiwi-opnsense/opnsense-os-unifi-frontend) | `os-unifi-frontend` | Manage an existing UniFi Network Application from OPNsense with embedded console and MCP |
 | [WeChat Bridge](https://github.com/hongkongkiwi-opnsense/opnsense-os-wechat-bridge) | `os-wechat-bridge` | Always-on WeChat (iLink) bridge with a REST and SSE API |
 | [WhatsApp Bridge](https://github.com/hongkongkiwi-opnsense/opnsense-os-whatsapp-bridge) | `os-whatsapp-bridge` | Always-on WhatsApp bridge with a REST and SSE API |
-| [RouterChat](https://github.com/hongkongkiwi-opnsense/opnsense-os-routerchat) | `os-routerchat` | On-router ChatOps assistant: chat UI + Rust daemon with reviewed, reversible OPNsense change plans |
+| [RouterChat](https://github.com/hongkongkiwi-opnsense/opnsense-os-routerchat) | `os-routerchat` | On-router ChatOps assistant: chat UI + Rust daemon with rich diagrams/widgets, token savers, proxy support and reviewed, reversible OPNsense change plans |
 
 Only public plugin repositories are included in `manifest.json`; private repositories are intentionally excluded. The catalog only serves plugins that have published `v*` releases (repos still in development appear automatically once they tag a release). Currently published packages include `os-authmonkey`, `os-cliproxyapi`, `os-huawei-fibre-modem`, `os-rustdesk-server`, and `os-whatsapp-bridge`; check the [`pkg-catalog` release](https://github.com/hongkongkiwi-opnsense/opnsense-packages/releases/tag/pkg-catalog) for the live asset list. The authoritative manifest lives in [`manifest.json`](manifest.json).
 

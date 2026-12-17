@@ -64,7 +64,7 @@
     {
       "repo": "opnsense-os-routerchat",
       "package": "os-routerchat",
-      "description": "RouterChat: on-router ChatOps assistant with reviewed, reversible OPNsense change plans"
+      "description": "RouterChat: on-router ChatOps assistant with rich diagrams/widgets, token savers, outbound proxy and reviewed, reversible OPNsense change plans"
     }
   ]
 }
