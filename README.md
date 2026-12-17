@@ -40,7 +40,7 @@ The result is a normal, signed pkg repository: no custom UI, no forking OPNsense
 
 | Plugin | Package | Description |
 | --- | --- | --- |
-| [Huawei Fibre Modem](https://github.com/hongkongkiwi-opnsense/opnsense-huawei-fibre-modem) | `os-huawei-fibre-modem` | Huawei EchoLife & OptiXstar fibre ONT modem telemetry, controls, and dashboard widgets |
+| [Huawei Fibre Modem](https://github.com/hongkongkiwi-opnsense/opnsense-os-huawei-fibre-modem) | `os-huawei-fibre-modem` | Huawei EchoLife & OptiXstar fibre ONT modem telemetry, controls, and dashboard widgets |
 | [AuthMonkey](https://github.com/hongkongkiwi-opnsense/opnsense-os-authmonkey) | `os-authmonkey` | Self-hosted Rust identity provider and forward-auth gate for OPNsense |
 | [CLIProxyAPI](https://github.com/hongkongkiwi-opnsense/opnsense-os-cliproxyapi) | `os-cliproxyapi` | AI API gateway for OPNsense: CLIProxyAPI and CLIProxyAPIPlus variants, GUI-generated v8 config, client API keys, and OAuth login helpers |
 | [Anisette v3 Server](https://github.com/hongkongkiwi-opnsense/opnsense-os-anisette-v3-server) | `os-anisette-v3-server` | Anisette v3 Server for SideStore, LiveContainer and AltServer |

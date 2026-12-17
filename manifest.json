@@ -2,7 +2,7 @@
   "$comment": "hongkongkiwi-opnsense OPNsense plugin catalog. The catalog workflow (`.github/workflows/catalog.yml`) downloads the latest published `*.pkg` from each repo below and repacks them into a single signed pkg repository published as the rolling `pkg-catalog` release. Add public plugins only by appending an entry here; private repositories are excluded.",
   "plugins": [
     {
-      "repo": "opnsense-huawei-fibre-modem",
+      "repo": "opnsense-os-huawei-fibre-modem",
       "package": "os-huawei-fibre-modem",
       "description": "Huawei EchoLife / OptiXstar Fibre ONT monitoring and management"
     },
