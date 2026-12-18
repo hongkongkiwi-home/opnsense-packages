@@ -37,7 +37,7 @@ jobs:
           while read -r repo; do
             [ -z "$repo" ] && continue
             echo "::group::$repo"
-            if ! gh release download -R "hongkongkiwi-opnsense/$repo" -p '*.pkg' -D dist --clobber; then
+            if ! gh release download -R "hongkongkiwi-selfhosted/$repo" -p '*.pkg' -D dist --clobber; then
               echo "::warning::no published release assets for $repo (skipped)"
             fi
             echo "::endgroup::"

@@ -1,5 +1,5 @@
 {
-  "$comment": "hongkongkiwi-opnsense OPNsense plugin catalog. The catalog workflow (`.github/workflows/catalog.yml`) downloads the latest published `*.pkg` from each repo below and repacks them into a single signed pkg repository published as the rolling `pkg-catalog` release. Add public plugins only by appending an entry here; private repositories are excluded.",
+  "$comment": "hongkongkiwi-selfhosted OPNsense plugin catalog. The catalog workflow (`.github/workflows/catalog.yml`) downloads the latest published `*.pkg` from each repo below and repacks them into a single signed pkg repository published as the rolling `pkg-catalog` release. Add public plugins only by appending an entry here; private repositories are excluded.",
   "plugins": [
     {
       "repo": "opnsense-os-huawei-fibre-modem",

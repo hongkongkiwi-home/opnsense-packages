@@ -2,11 +2,13 @@
 
 # OPNsense Packages (`opnsense-packages`)
 
-**One signed pkg repository for every OPNsense plugin built by [`hongkongkiwi-opnsense`](https://github.com/hongkongkiwi-opnsense). Add a single repo file to your firewall and all of our plugins appear in Firmware → Plugins, with native GUI install and update buttons.**
+**One signed pkg repository for every OPNsense plugin built by [`hongkongkiwi-selfhosted`](https://github.com/hongkongkiwi-selfhosted). Add a single repo file to your firewall and all of our plugins appear in Firmware → Plugins, with native GUI install and update buttons.**
+
+> Looking for TrueNAS SCALE apps? See [`truenas-packages`](https://github.com/hongkongkiwi-selfhosted/truenas-packages) — the matching Compose catalog.
 
 <p>
-  <a href="https://github.com/hongkongkiwi-opnsense/opnsense-packages/actions/workflows/catalog.yml"><img src="https://github.com/hongkongkiwi-opnsense/opnsense-packages/actions/workflows/catalog.yml/badge.svg" alt="Catalog CI Status" /></a>
-  <a href="https://github.com/hongkongkiwi-opnsense/opnsense-packages/releases/tag/pkg-catalog"><img src="https://img.shields.io/github/v/release/hongkongkiwi-opnsense/opnsense-packages?label=catalog" alt="Rolling Catalog Release" /></a>
+  <a href="https://github.com/hongkongkiwi-selfhosted/opnsense-packages/actions/workflows/catalog.yml"><img src="https://github.com/hongkongkiwi-selfhosted/opnsense-packages/actions/workflows/catalog.yml/badge.svg" alt="Catalog CI Status" /></a>
+  <a href="https://github.com/hongkongkiwi-selfhosted/opnsense-packages/releases/tag/pkg-catalog"><img src="https://img.shields.io/github/v/release/hongkongkiwi-selfhosted/opnsense-packages?label=catalog" alt="Rolling Catalog Release" /></a>
   <img src="https://img.shields.io/badge/pkg%20repo-RSA%20signed%20(PUBKEY)-3f6b1e.svg" alt="Signed Repository" />
   <img src="https://img.shields.io/badge/OPNsense-25.1%2B-D94F00.svg" alt="OPNsense 25.1+" />
   <img src="https://img.shields.io/badge/FreeBSD-14%20amd64-AB2B28.svg" alt="FreeBSD 14 amd64" />
@@ -40,28 +42,28 @@ The result is a normal, signed pkg repository: no custom UI, no forking OPNsense
 
 | Plugin | Package | Description |
 | --- | --- | --- |
-| [Huawei Fibre Modem](https://github.com/hongkongkiwi-opnsense/opnsense-os-huawei-fibre-modem) | `os-huawei-fibre-modem` | Huawei EchoLife & OptiXstar fibre ONT modem telemetry, controls, and dashboard widgets |
-| [AuthMonkey](https://github.com/hongkongkiwi-opnsense/opnsense-os-authmonkey) | `os-authmonkey` | Self-hosted Rust identity provider and forward-auth gate for OPNsense |
-| [CLIProxyAPI](https://github.com/hongkongkiwi-opnsense/opnsense-os-cliproxyapi) | `os-cliproxyapi` | AI API gateway for OPNsense: CLIProxyAPI and CLIProxyAPIPlus variants, GUI-generated v8 config, client API keys, and OAuth login helpers |
-| [Anisette v3 Server](https://github.com/hongkongkiwi-opnsense/opnsense-os-anisette-v3-server) | `os-anisette-v3-server` | Anisette v3 Server for SideStore, LiveContainer and AltServer |
-| [Proxy-Cheap Sync](https://github.com/hongkongkiwi-opnsense/opnsense-os-proxycheap) | `os-proxycheap` | Proxy-Cheap Account Sync & Policy Routing (PF + Xray-core) |
-| [RustDesk Server](https://github.com/hongkongkiwi-opnsense/opnsense-os-rustdesk-server) | `os-rustdesk-server` | RustDesk Self-Hosted ID/Rendezvous (hbbs) & Relay (hbbr) Server |
-| [RustPBX](https://github.com/hongkongkiwi-opnsense/opnsense-os-rustpbx) | `os-rustpbx` | Lightweight SIP PBX and registrar written in Rust |
-| [Stealth Tunnels](https://github.com/hongkongkiwi-opnsense/opnsense-os-stealth-tunnels) | `os-stealth-tunnels` | VLESS+Reality, Hysteria2, AmneziaWG, Residential Exit Nodes |
-| [STUN/TURN](https://github.com/hongkongkiwi-opnsense/opnsense-os-turn) | `os-turn` | Authenticated STUN/TURN server for WebRTC signalling |
-| [UniFi Frontend](https://github.com/hongkongkiwi-opnsense/opnsense-os-unifi-frontend) | `os-unifi-frontend` | Manage an existing UniFi Network Application from OPNsense with embedded console and MCP |
-| [WeChat Bridge](https://github.com/hongkongkiwi-opnsense/opnsense-os-wechat-bridge) | `os-wechat-bridge` | Always-on WeChat (iLink) bridge with a REST and SSE API |
-| [WhatsApp Bridge](https://github.com/hongkongkiwi-opnsense/opnsense-os-whatsapp-bridge) | `os-whatsapp-bridge` | Always-on WhatsApp bridge with a REST and SSE API |
-| [RouterChat](https://github.com/hongkongkiwi-opnsense/opnsense-os-routerchat) | `os-routerchat` | On-router ChatOps assistant: chat UI + Rust daemon with rich diagrams/widgets, token savers, proxy support and reviewed, reversible OPNsense change plans |
+| [Huawei Fibre Modem](https://github.com/hongkongkiwi-selfhosted/opnsense-os-huawei-fibre-modem) | `os-huawei-fibre-modem` | Huawei EchoLife & OptiXstar fibre ONT modem telemetry, controls, and dashboard widgets |
+| [AuthMonkey](https://github.com/hongkongkiwi-selfhosted/opnsense-os-authmonkey) | `os-authmonkey` | Self-hosted Rust identity provider and forward-auth gate for OPNsense |
+| [CLIProxyAPI](https://github.com/hongkongkiwi-selfhosted/opnsense-os-cliproxyapi) | `os-cliproxyapi` | AI API gateway for OPNsense: CLIProxyAPI and CLIProxyAPIPlus variants, GUI-generated v8 config, client API keys, and OAuth login helpers |
+| [Anisette v3 Server](https://github.com/hongkongkiwi-selfhosted/opnsense-os-anisette-v3-server) | `os-anisette-v3-server` | Anisette v3 Server for SideStore, LiveContainer and AltServer |
+| [Proxy-Cheap Sync](https://github.com/hongkongkiwi-selfhosted/opnsense-os-proxycheap) | `os-proxycheap` | Proxy-Cheap Account Sync & Policy Routing (PF + Xray-core) |
+| [RustDesk Server](https://github.com/hongkongkiwi-selfhosted/opnsense-os-rustdesk-server) | `os-rustdesk-server` | RustDesk Self-Hosted ID/Rendezvous (hbbs) & Relay (hbbr) Server |
+| [RustPBX](https://github.com/hongkongkiwi-selfhosted/opnsense-os-rustpbx) | `os-rustpbx` | Lightweight SIP PBX and registrar written in Rust |
+| [Stealth Tunnels](https://github.com/hongkongkiwi-selfhosted/opnsense-os-stealth-tunnels) | `os-stealth-tunnels` | VLESS+Reality, Hysteria2, AmneziaWG, Residential Exit Nodes |
+| [STUN/TURN](https://github.com/hongkongkiwi-selfhosted/opnsense-os-turn) | `os-turn` | Authenticated STUN/TURN server for WebRTC signalling |
+| [UniFi Frontend](https://github.com/hongkongkiwi-selfhosted/opnsense-os-unifi-frontend) | `os-unifi-frontend` | Manage an existing UniFi Network Application from OPNsense with embedded console and MCP |
+| [WeChat Bridge](https://github.com/hongkongkiwi-selfhosted/opnsense-os-wechat-bridge) | `os-wechat-bridge` | Always-on WeChat (iLink) bridge with a REST and SSE API |
+| [WhatsApp Bridge](https://github.com/hongkongkiwi-selfhosted/opnsense-os-whatsapp-bridge) | `os-whatsapp-bridge` | Always-on WhatsApp bridge with a REST and SSE API |
+| [RouterChat](https://github.com/hongkongkiwi-selfhosted/opnsense-os-routerchat) | `os-routerchat` | On-router ChatOps assistant: chat UI + Rust daemon with rich diagrams/widgets, token savers, proxy support and reviewed, reversible OPNsense change plans |
 
-Only public plugin repositories are included in `manifest.json`; private repositories are intentionally excluded. The catalog only serves plugins that have published `v*` releases (repos still in development appear automatically once they tag a release). Currently published packages include `os-authmonkey`, `os-cliproxyapi`, `os-huawei-fibre-modem`, `os-rustdesk-server`, and `os-whatsapp-bridge`; check the [`pkg-catalog` release](https://github.com/hongkongkiwi-opnsense/opnsense-packages/releases/tag/pkg-catalog) for the live asset list. The authoritative manifest lives in [`manifest.json`](manifest.json).
+Only public plugin repositories are included in `manifest.json`; private repositories are intentionally excluded. The catalog only serves plugins that have published `v*` releases (repos still in development appear automatically once they tag a release). Currently published packages include `os-authmonkey`, `os-cliproxyapi`, `os-huawei-fibre-modem`, `os-rustdesk-server`, and `os-whatsapp-bridge`; check the [`pkg-catalog` release](https://github.com/hongkongkiwi-selfhosted/opnsense-packages/releases/tag/pkg-catalog) for the live asset list. The authoritative manifest lives in [`manifest.json`](manifest.json).
 
 ## Quick Start
 
 Run as root on the firewall (ssh to your OPNsense box):
 
 ```sh
-fetch -o /tmp/bootstrap.sh https://github.com/hongkongkiwi-opnsense/opnsense-packages/releases/latest/download/bootstrap.sh && sh /tmp/bootstrap.sh
+fetch -o /tmp/bootstrap.sh https://github.com/hongkongkiwi-selfhosted/opnsense-packages/releases/latest/download/bootstrap.sh && sh /tmp/bootstrap.sh
 ```
 
 The script writes two files (repo config + signing key), runs `pkg update`, and lists everything available. Then open **Firmware → Plugins** in the web UI and install like any official plugin — or from the shell:
@@ -79,12 +81,12 @@ Prefer to do it by hand? Two files is all it takes.
 ```sh
 # 1. Repository definition
 fetch -o /usr/local/etc/pkg/repos/hongkongkiwi.conf \
-  https://github.com/hongkongkiwi-opnsense/opnsense-packages/releases/latest/download/hongkongkiwi.conf
+  https://github.com/hongkongkiwi-selfhosted/opnsense-packages/releases/latest/download/hongkongkiwi.conf
 
 # 2. Trust our signing key (the RSA public key embedded in the catalog signatures)
 mkdir -p /usr/local/etc/pkg/keys
 fetch -o /usr/local/etc/pkg/keys/hongkongkiwi.pub \
-  https://github.com/hongkongkiwi-opnsense/opnsense-packages/releases/latest/download/hongkongkiwi-public.pem
+  https://github.com/hongkongkiwi-selfhosted/opnsense-packages/releases/latest/download/hongkongkiwi-public.pem
 
 # 3. Refresh and browse
 pkg update
@@ -139,7 +141,7 @@ Nothing changes: tag `v*` and your existing workflow publishes `dist/*.pkg` as i
           curl -fsSL -X POST \
             -H "Authorization: Bearer $PACKAGES_TOKEN" \
             -H "Accept: application/vnd.github+json" \
-            https://api.github.com/repos/hongkongkiwi-opnsense/opnsense-packages/dispatches \
+            https://api.github.com/repos/hongkongkiwi-selfhosted/opnsense-packages/dispatches \
             -d '{"event_type":"pkg-published"}'
 ```
 
@@ -147,10 +149,10 @@ Nothing changes: tag `v*` and your existing workflow publishes `dist/*.pkg` as i
 
 ### Adding a new plugin
 
-1. Repo follows the org layout: `Makefile` (`PLUGIN_NAME=os-…`), `pkg-descr`, `scripts/build-pkg.sh`, and a release workflow that attaches `dist/*.pkg` to a `v*` release. Copy [`opnsense-os-rustdesk-server`](https://github.com/hongkongkiwi-opnsense/opnsense-os-rustdesk-server) as the reference.
+1. Repo follows the org layout: `Makefile` (`PLUGIN_NAME=os-…`), `pkg-descr`, `scripts/build-pkg.sh`, and a release workflow that attaches `dist/*.pkg` to a `v*` release. Copy [`opnsense-os-rustdesk-server`](https://github.com/hongkongkiwi-selfhosted/opnsense-os-rustdesk-server) as the reference.
 2. Add the notify step above to the release job.
 3. Append an entry to [`manifest.json`](manifest.json) (`repo`, `package`, `description`).
-4. Run the [**Package Catalog**](https://github.com/hongkongkiwi-opnsense/opnsense-packages/actions/workflows/catalog.yml) workflow once (Actions → Package Catalog → Run) — done; it is now in the catalog forever after.
+4. Run the [**Package Catalog**](https://github.com/hongkongkiwi-selfhosted/opnsense-packages/actions/workflows/catalog.yml) workflow once (Actions → Package Catalog → Run) — done; it is now in the catalog forever after.
 
 ## Security
 
@@ -182,7 +184,7 @@ Run `pkg update` manually and check for errors. The GUI only re-reads the catalo
 <details>
 <summary><code>404</code> from <code>releases/latest/download/...</code></summary>
 
-The rolling release is missing or not marked *latest*. Check the [pkg-catalog release](https://github.com/hongkongkiwi-opnsense/opnsense-packages/releases/tag/pkg-catalog) exists, is not a draft/pre-release, and re-run the catalog workflow.
+The rolling release is missing or not marked *latest*. Check the [pkg-catalog release](https://github.com/hongkongkiwi-selfhosted/opnsense-packages/releases/tag/pkg-catalog) exists, is not a draft/pre-release, and re-run the catalog workflow.
 </details>
 
 <details>
@@ -194,15 +196,15 @@ The package was built for a different ABI than your firewall reports (`opnsense-
 <details>
 <summary>A plugin update isn't showing up</summary>
 
-Catalog rebuilds trigger on each plugin release (instant with `PACKAGES_TOKEN`, otherwise within a week). Check the [latest catalog workflow run](https://github.com/hongkongkiwi-opnsense/opnsense-packages/actions/workflows/catalog.yml) and force one if needed; then `pkg update && pkg upgrade`.
+Catalog rebuilds trigger on each plugin release (instant with `PACKAGES_TOKEN`, otherwise within a week). Check the [latest catalog workflow run](https://github.com/hongkongkiwi-selfhosted/opnsense-packages/actions/workflows/catalog.yml) and force one if needed; then `pkg update && pkg upgrade`.
 </details>
 
 ---
 
 ## Repositories
 
-- Organization: [`hongkongkiwi-opnsense`](https://github.com/hongkongkiwi-opnsense) — home of all plugins and tooling.
-- Plugins: [`hongkongkiwi-opnsense/opnsense-os-*` and `opnsense-*`](https://github.com/orgs/hongkongkiwi-opnsense/repositories) — one public repo per plugin, each with its own CI, releases and documentation.
+- Organization: [`hongkongkiwi-selfhosted`](https://github.com/hongkongkiwi-selfhosted) — home of all plugins and tooling.
+- Plugins: [`hongkongkiwi-selfhosted/opnsense-os-*` and `opnsense-*`](https://github.com/orgs/hongkongkiwi-selfhosted/repositories) — one public repo per plugin, each with its own CI, releases and documentation.
 - This repo: catalog aggregation, signing, bootstrap tooling and this listing. Issues about *a specific plugin* belong on that plugin's repo; issues about installation or the catalog belong here.
 
 ## License

@@ -1,15 +1,15 @@
 #!/bin/sh
-# bootstrap.sh — subscribe an OPNsense box to the hongkongkiwi-opnsense community
+# bootstrap.sh — subscribe an OPNsense box to the hongkongkiwi-selfhosted community
 # package repository. Run as root on the firewall.
 #
-#   curl -fsSL https://github.com/hongkongkiwi-opnsense/opnsense-packages/releases/latest/download/bootstrap.sh -o /tmp/bootstrap.sh
+#   curl -fsSL https://github.com/hongkongkiwi-selfhosted/opnsense-packages/releases/latest/download/bootstrap.sh -o /tmp/bootstrap.sh
 #   sh /tmp/bootstrap.sh
 #
 # Idempotent: safe to re-run. Removes cleanly by deleting the two files below.
 set -eu
 
 REPO_NAME="hongkongkiwi"
-REPO_URL="https://github.com/hongkongkiwi-opnsense/opnsense-packages/releases/latest/download"
+REPO_URL="https://github.com/hongkongkiwi-selfhosted/opnsense-packages/releases/latest/download"
 REPO_CONF="/usr/local/etc/pkg/repos/${REPO_NAME}.conf"
 KEY_DIR="/usr/local/etc/pkg/keys"
 KEY_FILE="${KEY_DIR}/hongkongkiwi.pub"
@@ -19,7 +19,7 @@ KEY_FILE="${KEY_DIR}/hongkongkiwi.pub"
 mkdir -p "$(dirname "$REPO_CONF")" "$KEY_DIR"
 
 cat > "$REPO_CONF" <<EOF
-# hongkongkiwi-opnsense community package repository (installed by bootstrap.sh).
+# hongkongkiwi-selfhosted community package repository (installed by bootstrap.sh).
 # Remove this file to unsubscribe.
 ${REPO_NAME}: {
     url: "${REPO_URL}",
@@ -39,7 +39,7 @@ echo ">> Refreshing package catalogs..."
 pkg update
 
 echo
-echo ">> Available hongkongkiwi-opnsense plugins:"
+echo ">> Available hongkongkiwi-selfhosted plugins:"
 pkg search -g --repository "${REPO_NAME}" 'os-*' || true
 
 cat <<'EOT'
