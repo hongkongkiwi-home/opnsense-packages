@@ -9,7 +9,13 @@
 set -eu
 
 REPO_NAME="hongkongkiwi"
-REPO_URL="https://github.com/hongkongkiwi-selfhosted/opnsense-packages/releases/latest/download"
+ABI="$(pkg config ABI 2>/dev/null || true)"
+case "$ABI" in
+  FreeBSD:15:*) CATALOG_TAG="pkg-catalog-15" ;;
+  FreeBSD:14:*|"") CATALOG_TAG="pkg-catalog" ;;
+  *) echo "ERROR: unsupported pkg ABI '${ABI}' (expected FreeBSD:14:amd64 or FreeBSD:15:amd64)" >&2; exit 1 ;;
+esac
+REPO_URL="https://github.com/hongkongkiwi-selfhosted/opnsense-packages/releases/download/${CATALOG_TAG}"
 REPO_CONF="/usr/local/etc/pkg/repos/${REPO_NAME}.conf"
 KEY_DIR="/usr/local/etc/pkg/keys"
 KEY_FILE="${KEY_DIR}/hongkongkiwi.pub"

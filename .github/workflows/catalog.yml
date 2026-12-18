@@ -1,8 +1,8 @@
 name: Package Catalog
 
-# Rebuilds the signed pkg repository catalog published as the rolling
-# `pkg-catalog` release. Triggered by plugin releases (repository_dispatch),
-# manually, and weekly as a safety net.
+# Rebuilds the signed pkg repository catalogs published as the rolling
+# `pkg-catalog` (FreeBSD 14) and `pkg-catalog-15` (FreeBSD 15) releases.
+# Triggered by plugin releases (repository_dispatch), manually, and weekly.
 
 on:
   repository_dispatch:
@@ -21,6 +21,18 @@ concurrency:
 jobs:
   catalog:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - abi: "FreeBSD:14:amd64"
+            tag: pkg-catalog
+            vm_release: "14.2"
+            latest: true
+          - abi: "FreeBSD:15:amd64"
+            tag: pkg-catalog-15
+            vm_release: "15.1"
+            latest: false
     steps:
       - name: Checkout repository (SHA-256)
         run: |
@@ -59,32 +71,35 @@ jobs:
           printf '%s' "$PKG_SIGNING_KEY_B64" | base64 -d > signing_key.pem
           chmod 600 signing_key.pem
 
-      - name: Build signed pkg repository catalog (FreeBSD)
+      - name: Build signed pkg repository catalog (FreeBSD ${{ matrix.vm_release }})
         uses: vmactions/freebsd-vm@v1
         with:
-          release: "14.2"
+          release: ${{ matrix.vm_release }}
           usesh: true
           prepare: |
             pkg --version || env ASSUME_ALWAYS_YES=yes pkg bootstrap
           run: |
-            # keep only FreeBSD:14:amd64 packages: OPNsense 25.x/26.x amd64 refuses other ABIs
+            TARGET_ABI="${{ matrix.abi }}"
+            mkdir -p catalog
             for p in dist/*.pkg; do
               [ -e "$p" ] || continue
               abi=$(tar -xOf "$p" +COMPACT_MANIFEST 2>/dev/null | grep -o '"abi":"[^"]*"' | cut -d'"' -f4)
               echo "$p -> ${abi:-unknown ABI}"
-              if [ "$abi" != "FreeBSD:14:amd64" ]; then
-                echo "::warning::skipping $p (ABI ${abi:-unknown}; OPNsense 25.x requires FreeBSD:14:amd64)"
+              if [ "$abi" = "$TARGET_ABI" ]; then
+                mv "$p" catalog/
+              else
+                echo "::warning::skipping $p (ABI ${abi:-unknown}; catalog ${TARGET_ABI} only)"
                 rm -f "$p"
               fi
             done
-            if [ -z "$(find dist -name '*.pkg' -print -quit)" ]; then
-              echo "::error::no FreeBSD:14:amd64 packages left after ABI filtering"
+            if [ -z "$(find catalog -name '*.pkg' -print -quit)" ]; then
+              echo "::error::no ${TARGET_ABI} packages found"
               exit 1
             fi
             # pkg >= 2.x needs the signer-type prefix; signatures are embedded
             # in the layout-2 archives (no .sig sidecars)
-            pkg repo dist rsa:signing_key.pem
-            ls -lh dist/
+            pkg repo catalog rsa:signing_key.pem
+            ls -lh catalog/
 
       - name: Publish public key and remove signing key
         if: always()
@@ -93,23 +108,46 @@ jobs:
           rm -f signing_key.pem
 
       - name: Stage client bootstrap files
-        run: cp bootstrap.sh hongkongkiwi.conf hongkongkiwi-public.pem dist/
+        env:
+          CATALOG_TAG: ${{ matrix.tag }}
+        run: |
+          REPO_URL="https://github.com/$GITHUB_REPOSITORY/releases/download/${CATALOG_TAG}"
+          cat > catalog/hongkongkiwi.conf <<EOF
+          # hongkongkiwi-selfhosted community package repository (${CATALOG_TAG}).
+          # Remove this file to unsubscribe.
+          hongkongkiwi: {
+              url: "${REPO_URL}",
+              enabled: yes,
+              signature_type: "PUBKEY",
+              pubkey: "/usr/local/etc/pkg/keys/hongkongkiwi.pub"
+          }
+          EOF
+          cp bootstrap.sh hongkongkiwi-public.pem catalog/
 
       - name: Publish rolling catalog release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CATALOG_TAG: ${{ matrix.tag }}
+          CATALOG_LATEST: ${{ matrix.latest }}
         run: |
-          if gh release view pkg-catalog -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+          TITLE="OPNsense package catalog (${CATALOG_TAG}, rolling)"
+          NOTES="Auto-built signed pkg repository for ${CATALOG_TAG}. Rebuilt on every plugin release and weekly."
+          if [ "$CATALOG_LATEST" = "true" ]; then
+            LATEST_FLAG="--latest"
+          else
+            LATEST_FLAG="--latest=false"
+          fi
+          if gh release view "$CATALOG_TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             # clear stale assets so the release mirrors this build exactly
             # (repo file names can change across pkg versions)
-            gh release view pkg-catalog -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' \
-              | while read -r a; do gh release delete-asset pkg-catalog "$a" -R "$GITHUB_REPOSITORY" -y; done
-            gh release upload pkg-catalog dist/* --clobber
-            gh release edit pkg-catalog --latest
+            gh release view "$CATALOG_TAG" -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' \
+              | while read -r a; do gh release delete-asset "$CATALOG_TAG" "$a" -R "$GITHUB_REPOSITORY" -y; done
+            gh release upload "$CATALOG_TAG" catalog/* --clobber
           else
-            gh release create pkg-catalog dist/* \
-              --title "OPNsense package catalog (rolling)" \
-              --notes "Auto-built signed pkg repository. \`releases/latest/download\` is the stable base URL used by \`hongkongkiwi.conf\`. Rebuilt on every plugin release and weekly." \
-              --latest
+            gh release create "$CATALOG_TAG" catalog/* \
+              --title "$TITLE" \
+              --notes "$NOTES" \
+              "$LATEST_FLAG"
           fi
-          echo "Catalog base URL: https://github.com/$GITHUB_REPOSITORY/releases/latest/download"
+          gh release edit "$CATALOG_TAG" -R "$GITHUB_REPOSITORY" "$LATEST_FLAG"
+          echo "Catalog base URL: https://github.com/$GITHUB_REPOSITORY/releases/download/$CATALOG_TAG"

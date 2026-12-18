@@ -68,7 +68,10 @@ Run as root on the firewall (ssh to your OPNsense box):
 fetch -o /tmp/bootstrap.sh https://github.com/hongkongkiwi-selfhosted/opnsense-packages/releases/latest/download/bootstrap.sh && sh /tmp/bootstrap.sh
 ```
 
-The script writes two files (repo config + signing key), runs `pkg update`, and lists everything available. Then open **Firmware → Plugins** in the web UI and install like any official plugin — or from the shell:
+The script detects the firewall's `pkg` ABI (`FreeBSD:14:amd64` or
+`FreeBSD:15:amd64`), writes the matching repo config + signing key, runs
+`pkg update`, and lists everything available. Then open **Firmware → Plugins**
+in the web UI and install like any official plugin — or from the shell:
 
 ```sh
 pkg install os-rustdesk-server
@@ -78,17 +81,19 @@ Updates are ordinary pkg upgrades: `pkg upgrade`, or the usual firmware/updates 
 
 ### Manual installation
 
-Prefer to do it by hand? Two files is all it takes.
+Prefer to do it by hand? Two files is all it takes. Use the catalog tag matching
+your ABI: `pkg-catalog` for `FreeBSD:14:amd64` (OPNsense 25.x) or
+`pkg-catalog-15` for `FreeBSD:15:amd64` (OPNsense 26.7+).
 
 ```sh
-# 1. Repository definition
+# 1. Repository definition (replace pkg-catalog with pkg-catalog-15 on FreeBSD 15)
 fetch -o /usr/local/etc/pkg/repos/hongkongkiwi.conf \
-  https://github.com/hongkongkiwi-selfhosted/opnsense-packages/releases/latest/download/hongkongkiwi.conf
+  https://github.com/hongkongkiwi-selfhosted/opnsense-packages/releases/download/pkg-catalog/hongkongkiwi.conf
 
 # 2. Trust our signing key (the RSA public key embedded in the catalog signatures)
 mkdir -p /usr/local/etc/pkg/keys
 fetch -o /usr/local/etc/pkg/keys/hongkongkiwi.pub \
-  https://github.com/hongkongkiwi-selfhosted/opnsense-packages/releases/latest/download/hongkongkiwi-public.pem
+  https://github.com/hongkongkiwi-selfhosted/opnsense-packages/releases/download/pkg-catalog/hongkongkiwi-public.pem
 
 # 3. Refresh and browse
 pkg update
@@ -166,7 +171,13 @@ Nothing changes: tag `v*` and your existing workflow publishes `dist/*.pkg` as i
 ## Compatibility
 
 - **OPNsense 25.1 and later** — catalogs use the pkg 2.x layout (zstd, embedded signatures). pkg 1.x-based 24.x cannot read them (24.x is EOL anyway).
-- **FreeBSD 14 `amd64` ABI** — every plugin repo builds on a pinned FreeBSD 14.2 VM so packages carry `FreeBSD:14:amd64`; pkg on OPNsense 25.x refuses anything else. The catalog build warns and skips collected packages whose embedded ABI is not `FreeBSD:14:amd64`.
+- **FreeBSD 14 and 15 `amd64` ABIs** — `pkg` requires every package in a
+  repository to match the client ABI, so two signed catalogs are published:
+  `pkg-catalog` collects `FreeBSD:14:amd64` packages (OPNsense 25.x) and
+  `pkg-catalog-15` collects `FreeBSD:15:amd64` packages (OPNsense 26.7+).
+  `bootstrap.sh` selects the matching catalog from `pkg config ABI`. Each plugin
+  repo builds on the FreeBSD release matching its target ABI; unsupported or
+  other-ABI packages are skipped from that catalog.
 - x86-64 only. ARM builds would need per-ABI catalogs; not supported today.
 
 ## Troubleshooting
