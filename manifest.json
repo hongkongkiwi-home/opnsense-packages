@@ -65,6 +65,16 @@
       "repo": "opnsense-os-routerchat",
       "package": "os-routerchat",
       "description": "RouterChat: on-router ChatOps assistant with rich diagrams/widgets, token savers, outbound proxy and reviewed, reversible OPNsense change plans"
+    },
+    {
+      "repo": "opnsense-os-codex-as-api",
+      "package": "os-codex-as-api",
+      "description": "ChatGPT/Codex OAuth as an OpenAI and Anthropic compatible API server (Rust)"
+    },
+    {
+      "repo": "opnsense-os-gemini-web2api",
+      "package": "os-gemini-web2api",
+      "description": "Gemini web to OpenAI-compatible, native Gemini and MCP API server"
     }
   ]
 }

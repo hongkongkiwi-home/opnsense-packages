@@ -55,6 +55,8 @@ The result is a normal, signed pkg repository: no custom UI, no forking OPNsense
 | [WeChat Bridge](https://github.com/hongkongkiwi-selfhosted/opnsense-os-wechat-bridge) | `os-wechat-bridge` | Always-on WeChat (iLink) bridge with a REST and SSE API |
 | [WhatsApp Bridge](https://github.com/hongkongkiwi-selfhosted/opnsense-os-whatsapp-bridge) | `os-whatsapp-bridge` | Always-on WhatsApp bridge with a REST and SSE API |
 | [RouterChat](https://github.com/hongkongkiwi-selfhosted/opnsense-os-routerchat) | `os-routerchat` | On-router ChatOps assistant: chat UI + Rust daemon with rich diagrams/widgets, token savers, proxy support and reviewed, reversible OPNsense change plans |
+| [Codex as API](https://github.com/hongkongkiwi-selfhosted/opnsense-os-codex-as-api) | `os-codex-as-api` | ChatGPT/Codex OAuth as an OpenAI and Anthropic compatible API server |
+| [Gemini Web2API](https://github.com/hongkongkiwi-selfhosted/opnsense-os-gemini-web2api) | `os-gemini-web2api` | Gemini web to OpenAI-compatible, native Gemini and MCP API server |
 
 Only public plugin repositories are included in `manifest.json`; private repositories are intentionally excluded. The catalog only serves plugins that have published `v*` releases (repos still in development appear automatically once they tag a release). Currently published packages include `os-authmonkey`, `os-cliproxyapi`, `os-huawei-fibre-modem`, `os-rustdesk-server`, and `os-whatsapp-bridge`; check the [`pkg-catalog` release](https://github.com/hongkongkiwi-selfhosted/opnsense-packages/releases/tag/pkg-catalog) for the live asset list. The authoritative manifest lives in [`manifest.json`](manifest.json).
 
